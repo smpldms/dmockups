@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFUS - Inner Claim #1</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+body {
+	font-family: Arial,sans-serif;
+	font-size:14px;
+	line-height:1.42857143;
+	color:#333;
+	background-color:#fff;
+	padding: 15px;
+}
+h1, .h1 { font-size: 36px; }
+h2, .h2 { font-size: 30px; }
+h3, .h3 { font-size: 19px; }
+h4, .h4 { font-size: 18px; }
+h5 { font-size: 14px; }
+h6, .h6 { font-size: 12px; }
+h1, .h1, h2, .h2, h3, .h3 { margin-top: 20px; margin-bottom: 10px; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-weight: 500; line-height: 1.1; }
+h4, .h4, h5, .h5, h6, .h6 { margin-top: 10px; margin-bottom: 10px; }
+p { margin: 0 0 10px; }
+b, strong { font-weight: bold; }
+
+.table th, .table th .sort { font-size: 16px !important; padding: 8px !important; }
+th {
+	white-space: nowrap;
+	background-color: #d2cece !important;
+	color: #000000;
+	font-size: 14.08px;
+}
+td {
+	max-width: 100px;
+	overflow: hidden;
+	white-space: nowrap;
+	font-size: 14.08px;
+	line-height: 1.42857;
+	text-overflow: ellipsis;
+	vertical-align: middle !important;
+}
+tr { white-space: nowrap; }
+.tdover:hover { background-color: #eae5e5; }
+
+.btn-primary {
+	color: #fff !important;
+	background-color: #546061;
+	border-color: #546061;
+}
+.btn-primary:hover {
+	background-color: #373e3f;
+	border-color: #373e3f;
+}
+.btn-primary:active, .btn-primary.active {
+	background: #373e3f !important;
+}
+.btn-primary:focus, .btn-primary:active, .btn-primary.active, .open > .dropdown-toggle.btn-primary {
+	background: #373e3f;
+}
+.btn {
+	display: inline-block;
+	font-weight: normal;
+	text-align: center;
+	vertical-align: middle;
+	cursor: pointer;
+	background-image: none;
+	border: 1px solid transparent;
+	white-space: nowrap;
+	padding: 6px 12px;
+	font-size: 14px;
+	line-height: 1.42857143;
+	border-radius: 4px;
+	margin-bottom: 2px;
+}
+
+.blue-txt { color: #000; }
+.bottom-space { margin-bottom: 10px; }
+.top-space { margin-top: 20px; }
+
+.th-largetext {
+	max-width: 100px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.table-condensed>thead>tr>th, .table-condensed>tbody>tr>th, .table-condensed>tfoot>tr>th,
+.table-condensed>thead>tr>td, .table-condensed>tbody>tr>td, .table-condensed>tfoot>tr>td {
+	padding: 5px !important;
+}
+
+.table-bordered>thead>tr>th, .table-bordered>tbody>tr>th, .table-bordered>tfoot>tr>th,
+.table-bordered>thead>tr>td, .table-bordered>tbody>tr>td, .table-bordered>tfoot>tr>td {
+	border: 1px solid #ddd;
+}
+
+.table-striped>tbody>tr:nth-of-type(odd) {
+	background-color: #f9f9f9;
+}
+.table-striped>tbody>tr:nth-of-type(odd)>* {
+	--bs-table-accent-bg: none;
+}
+
+.color-Red td {
+	color: red !important;
+}
+.color-Black td {
+	color: Black;
+}
+
+.assesment-table tr:first-child th:nth-child(2) { width: 200px; }
+.assesment-table tr:first-child th:nth-child(4) { width: 500px; }
+
+.td-first { table-layout: fixed; }
+.td-first th:nth-child(1), .td-first td:nth-child(1) { text-align: center; width: 50px !important; }
+
+.wrap-header { white-space: normal !important; }
+.btn-block { width: 100%; }
+.text-right { text-align: right !important; }
+
+.table>:not(caption)>*>* {
+	box-shadow: inset 0 0 0 9999px var(--bs-table-accent-bg);
+}
+.table-striped>tbody>tr:nth-of-type(odd)>* {
+	background-color: transparent;
+}
+
+/* Edit mode styles */
+#manuPartTable .form-control, #invoicePartTable .form-control {
+	font-size: 12px;
+	height: 30px;
+	padding: 5px 10px;
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	color: #555;
+	background-color: #fff;
+	background-image: none;
+	-webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+	box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+}
+#manuPartTable .form-control:focus, #invoicePartTable .form-control:focus {
+	border-color: #66afe9;
+	outline: 0;
+	-webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 8px rgba(102, 175, 233, 0.6);
+	box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 8px rgba(102, 175, 233, 0.6);
+}
+#manuPartTable .form-control[readonly], #invoicePartTable .form-control[readonly] {
+	background-color: #eee;
+	opacity: 1;
+}
+#manuPartTable td, #invoicePartTable td {
+	overflow: visible;
+	max-width: none;
+}
+.form-control[disabled], .form-control[readonly], fieldset[disabled] .form-control {
+	background-color: #eee;
+	opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<div class="container-fluid">
+
+<div id="div_claim_1" class="bottom-space" style="border:2px solid #92D050;">
+<div class="top-space bottom-space"><strong class="blue-txt">Authorized Accepted Claims for subletrepairer</strong></div>
+
+<table class="table table-bordered table-striped table-condensed">
+<tbody><tr>
+	<th><a href="#"><img alt="" src="./NFUS-claimpage_files/menu_arrow.gif" border="0" width="15" height="15" style="text-align: center;"></a></th>
+	<th><strong>Claim No.:</strong>&nbsp;1</th>
+	<th><strong>Authority Number:</strong>&nbsp;00493782</th>
+	<th><strong>Status:</strong>&nbsp;Authorized Accepted</th>
+	<th class="th-largetext tdover elptool" data-bs-container="body" data-bs-toggle="tooltip" data-bs-placement="top" title="Causal Part: Diesel Engine Option - AIR BRAKE DIAPHRAGM"><strong>Causal Part:</strong>&nbsp;Diesel Engine Option - AIR BRAKE DIAPHRAGM</th>
+	<th><strong>Payee Group:</strong>&nbsp;subletrepairer</th>
+	<th></th>
+</tr>
+</tbody></table>
+
+<!-- VIEW MODE: read-only parts table -->
+<div id="viewMode" class="bottom-space">
+	<div class="table-responsive">
+		<table class="table table-bordered table-sm" id="manuPartTableview">
+			<thead class="thead-light">
+				<tr>
+					<th class="wrap-header">Part Number</th>
+					<th>Description</th>
+					<th>Auth Qty</th>
+					<th>Invoice Qty</th>
+					<th>Auth Price</th>
+					<th>Invoice Price</th>
+					<th>Total Parts Price</th>
+					<th>Parts Tax%</th>
+					<th>Total Parts(Inc.Tax)</th>
+					<th>Auth Lab Time</th>
+					<th>Invoice Lab Time</th>
+					<th>Auth Lab Rate</th>
+					<th>Invoice Lab Rate</th>
+					<th>Total Lab</th>
+					<th>Lab Tax(%)</th>
+					<th>Total Labour(Inc.Tax)</th>
+					<th>Grand Total</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				<tr style="color: Red" class="color-Red	">
+					<td>1</td>
+					<td class="tdover elptool" data-bs-container="body" data-bs-toggle="tooltip" data-bs-placement="top">DEDUCTIBLE</td>
+					<td>1.0</td>
+					<td>1.0</td>
+					<td>-100.00</td>
+					<td>-100.00</td>
+					<td>-100.00</td>
+					<td>0.0</td>
+					<td>-100.00</td>
+					<td>0.0</td>
+					<td>0.0</td>
+					<td>0.00</td>
+					<td>0.00</td>
+					<td>0.00</td>
+					<td>0.0</td>
+					<td>0.00</td>
+					<td>-100.00</td>
+				</tr>
+			</tbody>
+
+			<tbody>
+				<tr style="color: Black" class="color-Black	">
+					<td>1</td>
+					<td class="tdover elptool" data-bs-container="body" data-bs-toggle="tooltip" data-bs-placement="top" title="AIR BRAKE SLACK ADJUSTERS">AIR BRAKE SLACK ADJUSTERS</td>
+					<td>1.0</td>
+					<td>1.0</td>
+					<td>1,000.00</td>
+					<td>1,000.00</td>
+					<td>1,000.00</td>
+					<td>10.0</td>
+					<td>1,100.00</td>
+					<td>7.0</td>
+					<td>6.0</td>
+					<td>11.00</td>
+					<td>11.00</td>
+					<td>66.00</td>
+					<td>0.0</td>
+					<td>66.00</td>
+					<td>1,166.00</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<!-- EDIT MODE: editable parts table (hidden by default) -->
+<div id="editMode" style="display: none;">
+	<input type="hidden" name="part_taxrate" id="part_taxrate" value="10.0">
+	<input type="hidden" name="labour_taxrate" id="labour_taxrate" value="0.0">
+	<input type="hidden" name="labour_rate" id="labour_rate" value="10.00">
+
+	<div id="partinfoDiv" style="display: none;">
+		<select type="text" name="part_info" id="part_info" class="form-control input-sm">
+			<option value="">---- Please Select -----</option>
+			<option value="ABS ACCUMULATOR">ABS ACCUMULATOR</option>
+			<option value="ABS ACTUATOR">ABS ACTUATOR</option>
+			<option value="ABS BRAKE STEPPER MOTOR">ABS BRAKE STEPPER MOTOR</option>
+			<option value="ABS DUMP VALVE">ABS DUMP VALVE</option>
+			<option value="ABS ECU">ABS ECU</option>
+			<option value="ABS LINES FITTINGS">ABS LINES FITTINGS</option>
+			<option value="ABS MODULATOR VALVE">ABS MODULATOR VALVE</option>
+			<option value="ABS PHASE CONT UNIT">ABS PHASE CONT UNIT</option>
+			<option value="ABS PUMPS MOTORS">ABS PUMPS MOTORS</option>
+			<option value="ABS SYSTEM">ABS SYSTEM</option>
+			<option value="AIR BRAKE CALIPER">AIR BRAKE CALIPER</option>
+			<option value="AIR BRAKE CHAMBER">AIR BRAKE CHAMBER</option>
+			<option value="AIR BRAKE COMPENSATING VALVE">AIR BRAKE COMPENSATING VALVE</option>
+			<option value="AIR BRAKE COMPRESSOR">AIR BRAKE COMPRESSOR</option>
+			<option value="AIR BRAKE DIAPHRAGM">AIR BRAKE DIAPHRAGM</option>
+			<option value="AIR BRAKE SLACK ADJUSTERS">AIR BRAKE SLACK ADJUSTERS</option>
+			<option value="AIR BRAKE TREADLE">AIR BRAKE TREADLE</option>
+			<option value="CONCESSION">CONCESSION</option>
+			<option value="DEDUCTIBLE">DEDUCTIBLE</option>
+		</select>
+	</div>
+
+	<div class="mt-3">
+		<h5 class="mb-3">Part &amp; Labour Details</h5>
+		<div class="table-responsive">
+			<table class="table table-bordered table-sm" id="manuPartTable">
+				<thead class="thead-light">
+					<tr>
+						<th>Part Number</th>
+						<th>Description</th>
+						<th>Auth Qty</th>
+						<th>Invoice Qty</th>
+						<th>Auth Price</th>
+						<th>Invoice Price</th>
+						<th>Total Parts Price</th>
+						<th>Parts Tax%</th>
+						<th>Total Parts(Inc.Tax)</th>
+						<th>Auth Lab Time</th>
+						<th>Invoice Lab Time</th>
+						<th>Auth Lab Rate</th>
+						<th>Invoice Lab Rate</th>
+						<th>Total Lab</th>
+						<th>Lab Tax(%)</th>
+						<th>Total Labour(Inc.Tax)</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					<!-- Rows populated by JS -->
+				</tbody>
+			</table>
+		</div>
+		<button type="button" id="addPartBtn" class="btn btn-primary btn-sm">Add Part</button>
+		<input type="button" class="btn btn-primary btn-sm" id="addManuPartsToClaimSubmit" name="addManuPartsToClaimSubmit" value="Add To Claim">
+		<div id="manupartError-msg"></div>
+	</div>
+</div>
+
+<!-- INVOICE EDIT MODE: Req/Ver/Auth editable table (hidden by default) -->
+<div id="invoiceEditMode" style="display: none;">
+	<div class="mt-3">
+		<h5 class="mb-3">Invoice Verification Details</h5>
+		<div class="table-responsive">
+			<table class="table table-bordered table-sm" id="invoicePartTable">
+				<thead class="thead-light">
+					<tr>
+						<th>Part Number</th>
+						<th>Description</th>
+						<th>Req Qty</th>
+						<th>Ver Qty</th>
+						<th>Req Price</th>
+						<th>Ver Price</th>
+						<th>Auth Price</th>
+						<th>Total Parts Price</th>
+						<th>Parts Tax%</th>
+						<th>Total Parts(Inc.Tax)</th>
+						<th>Req Lab Time</th>
+						<th>Ver Lab Time</th>
+						<th>Auth Lab</th>
+						<th>Req Lab Rate</th>
+						<th>Auth Lab Rate</th>
+						<th>Total Lab</th>
+						<th>Lab Tax(%)</th>
+						<th>Total Lab(Inc.Tax)</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					<!-- Rows populated by JS -->
+				</tbody>
+			</table>
+		</div>
+		<button type="button" id="addInvoicePartBtn" class="btn btn-primary btn-sm">Add Part</button>
+		<input type="button" class="btn btn-primary btn-sm" id="addInvoicePartsToClaimSubmit" value="Add To Claim">
+		<div id="invoicepartError-msg"></div>
+	</div>
+</div>
+
+	<div class="row justify-content-end">
+		<div class="col-md-2 col-lg-4">
+			<div class="card-body p-6">
+				<div class="table-responsive">
+					<table class="table table-sm table-bordered mb-0" id="totalClaimTable">
+						<thead class="thead-light">
+							<tr>
+								<th>Total Claim Amount</th>
+								<th></th>
+							</tr>
+							<tr>
+								<th>Description</th>
+								<th class="text-end">Totals</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Parts Amount</td>
+								<td class="text-end" id="totalParts">1000.00</td>
+							</tr>
+							<tr>
+								<td>Labor Amount</td>
+								<td class="text-end" id="totalLabor">66.00</td>
+							</tr>
+							<tr>
+								<td>Total (Excl. TAX)</td>
+								<td class="text-end" id="totalExclTax">1066.00</td>
+							</tr>
+							<tr>
+								<td>TAX</td>
+								<td class="text-end" id="totalTax">100.00</td>
+							</tr>
+							<tr>
+								<td>Total (Inc. TAX)</td>
+								<td class="text-end" id="totalInclTax">1166.00</td>
+							</tr>
+							<tr class="table-warning">
+								<td>Excess</td>
+								<td class="text-end" id="totalExcess">-100.00</td>
+							</tr>
+							<tr class="table-success fw-bold">
+								<td>Total (Inc. TAX Less Deductible)</td>
+								<td class="text-end" id="totalFinal">1066.00</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row bottom-space">
+		<div class="col-md-12 blue-txt">
+			Assessment Messages
+		</div>
+	</div>
+
+	<div id="trassmsg1">
+		<div class="table-responsive">
+			<table class="table table-bordered table-striped table-condensed td-first assesment-table">
+				<thead>
+					<tr>
+						<th></th>
+						<th>Type</th>
+						<th>Message</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><div class="text-right"><i class="fas fa-dot-circle font-weight-light d-icon state_assessor"></i></div></td>
+						<td>Advice </td>
+						<td>Failure occurred near policy start date.</td>
+					</tr>
+					<tr>
+						<td><div class="text-right"><i class="fa fa-arrow-right d-icon state_refer"></i></div></td>
+						<td>Refer </td>
+						<td>This Claim has to be manually authorised.</td>
+					</tr>
+					<tr>
+						<td><div class="text-right"><i class="fas fa-dot-circle font-weight-light d-icon state_assessor"></i></div></td>
+						<td>Advice </td>
+						<td>Causal Part Code is not covered by the Policy</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+<!-- Action buttons -->
+<div class="row" id="actionButtons">
+	<div class="col-md-2">
+		<input type="button" class="btn btn-primary btn-md btn-block" id="editPartsBtn" name="inner_claim_edit" value="Edit Parts Details">
+	</div>
+	<div class="col-md-2">
+		<input type="button" class="btn btn-primary btn-md btn-block" name="claim_prelim_details_edit" value="Edit Preliminary Details">
+	</div>
+	<div class="col-md-2">
+		<input type="button" class="btn btn-primary btn-md btn-block" name="pay_claim" value="Pay Claim">
+	</div>
+	<div class="col-md-2">
+		<input type="button" class="btn btn-primary btn-md btn-block" id="editInvoiceBtn" name="update_invoice_details" value="Update Invoice Details">
+	</div>
+	<div class="col-md-2">
+		<input type="button" class="btn btn-primary btn-md btn-block" name="pay_claim" value="Pay All">
+	</div>
+	<div class="col-md-2">
+		<input type="button" class="btn btn-primary btn-md btn-block" name="customerclaims_emailcreator" value="Send Email to Customer">
+	</div>
+</div>
+
+<!-- Back/Next buttons (shown in edit mode) -->
+<div class="row mt-3" id="editNavButtons" style="display: none;">
+	<div class="col-md-2">
+		<input type="button" class="btn btn-primary btn-md" id="backBtn" value="Back">
+	</div>
+	<div class="col-md-2">
+		<input type="button" class="btn btn-primary btn-md" id="nextBtn" value="Next">
+	</div>
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Tooltip init
+var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+	return new bootstrap.Tooltip(tooltipTriggerEl);
+});
+
+// Part data from the view table (pre-loaded)
+var partData = [
+	{
+		part_id: "1", row_index: 1, part_code: "1", part_description: "DEDUCTIBLE",
+		auth_quantity: 1, invoice_quantity: 1,
+		auth_unit_cost: -100, invoice_unit_cost: -100,
+		invoice_part_price: -100, part_taxrate: 0, invoice_part_total: -100,
+		auth_labour_duration: 0, invoice_labour_duration: 0,
+		auth_labour_rate: 0, invoice_labour_rate: 0,
+		invoice_labour_price: 0, labour_taxrate: 0, invoice_labour_total: 0
+	},
+	{
+		part_id: "2", row_index: 2, part_code: "1", part_description: "AIR BRAKE SLACK ADJUSTERS",
+		auth_quantity: 1, invoice_quantity: 1,
+		auth_unit_cost: 1000, invoice_unit_cost: 1000,
+		invoice_part_price: 1000, part_taxrate: 10, invoice_part_total: 1100,
+		auth_labour_duration: 7, invoice_labour_duration: 6,
+		auth_labour_rate: 11, invoice_labour_rate: 11,
+		invoice_labour_price: 66, labour_taxrate: 0, invoice_labour_total: 66
+	}
+];
+
+var partTaxschrate = parseFloat($("#part_taxrate").val()) || 10.0;
+var labourTaxschrate = parseFloat($("#labour_taxrate").val()) || 0.0;
+var dealerlabourrate = parseFloat($("#labour_rate").val()) || 10.00;
+var partRowCounter = 0;
+
+function populatePartDescription($select) {
+	if ($select.data("loaded")) return;
+	$("#part_info option").each(function () {
+		if (this.value) {
+			$select.append('<option value="' + this.value + '">' + this.text + '</option>');
+		}
+	});
+	$select.data("loaded", true);
+}
+
+function highlightDeductibleRow($row) {
+	var desc = ($row.find(".part_description").val() || "").toUpperCase().trim();
+	if (desc === "DEDUCTIBLE") {
+		$row.addClass("color-Red");
+	} else {
+		$row.removeClass("color-Red");
+	}
+}
+
+function createPartRow(part) {
+	partRowCounter++;
+	var idx = part ? part.row_index : partRowCounter;
+	var html = '<tr class="part-row">' +
+		'<td><input type="hidden" class="part_id" value="' + (part ? part.part_id : '') + '">' +
+		'<input type="hidden" class="row_index" value="' + idx + '">' +
+		'<input type="text" class="form-control part_code" value="' + (part ? part.part_code : '') + '"></td>' +
+		'<td><select class="form-control part_description"><option value="">---- Please Select -----</option></select></td>' +
+		'<td><input type="number" class="form-control auth_quantity" readonly="readonly" value="' + (part ? part.auth_quantity : '') + '"></td>' +
+		'<td><input type="number" class="form-control invoice_quantity" value="' + (part ? part.invoice_quantity : '') + '"></td>' +
+		'<td><input type="number" class="form-control auth_unit_cost" readonly="readonly" value="' + (part ? part.auth_unit_cost : '') + '"></td>' +
+		'<td><input type="number" class="form-control invoice_unit_cost" value="' + (part ? part.invoice_unit_cost : '') + '"></td>' +
+		'<td><input type="number" class="form-control invoice_part_price" readonly value="' + (part ? part.invoice_part_price : '') + '"></td>' +
+		'<td><input type="number" class="form-control part_taxrate" value="' + (part ? part.part_taxrate : partTaxschrate) + '"></td>' +
+		'<td><input type="text" class="form-control invoice_part_total" readonly value="' + (part ? part.invoice_part_total : '') + '"></td>' +
+		'<td><input type="number" class="form-control auth_labour_duration" readonly="readonly" value="' + (part ? part.auth_labour_duration : '') + '"></td>' +
+		'<td><input type="number" class="form-control invoice_labour_duration" value="' + (part ? part.invoice_labour_duration : '') + '"></td>' +
+		'<td><input type="number" class="form-control auth_labour_rate" readonly="readonly" value="' + (part ? part.auth_labour_rate : '') + '"></td>' +
+		'<td><input type="number" class="form-control invoice_labour_rate" value="' + (part ? part.invoice_labour_rate : '') + '"></td>' +
+		'<td><input type="text" class="form-control invoice_labour_price" readonly value="' + (part ? part.invoice_labour_price : '') + '"></td>' +
+		'<td><input type="number" class="form-control labour_taxrate" value="' + (part ? part.labour_taxrate : labourTaxschrate) + '"></td>' +
+		'<td><input type="text" class="form-control invoice_labour_total" readonly value="' + (part ? part.invoice_labour_total : '') + '"></td>' +
+		'<td><button type="button" class="btn btn-danger btn-sm remove-row">X</button></td>' +
+		'</tr>';
+	return html;
+}
+
+function updateRowTotals(row) {
+	// Invoice parts
+	var invoiceQty = parseFloat(row.find(".invoice_quantity").val()) || 0;
+	var invoiceRate = parseFloat(row.find(".invoice_unit_cost").val()) || 0;
+	var partTax = parseFloat(row.find(".part_taxrate").val()) || 0;
+	var invoicePartPrice = invoiceQty * invoiceRate;
+	row.find(".invoice_part_price").val(invoicePartPrice.toFixed(2));
+	var invoicePartTotal = invoicePartPrice + (invoicePartPrice * (partTax / 100));
+	row.find(".invoice_part_total").val(invoicePartTotal.toFixed(2));
+
+	// Invoice labour
+	var invoiceDuration = parseFloat(row.find(".invoice_labour_duration").val()) || 0;
+	var invoiceLabourRate = parseFloat(row.find(".invoice_labour_rate").val()) || 0;
+	var labourTax = parseFloat(row.find(".labour_taxrate").val()) || 0;
+	var invoiceLabourPrice = invoiceDuration * invoiceLabourRate;
+	row.find(".invoice_labour_price").val(invoiceLabourPrice.toFixed(2));
+	var invoiceLabourTotal = invoiceLabourPrice + (invoiceLabourPrice * (labourTax / 100));
+	row.find(".invoice_labour_total").val(invoiceLabourTotal.toFixed(2));
+
+	updateGrandTotals();
+}
+
+function updateGrandTotals() {
+	var totalParts = 0, totalLabor = 0, totalPartsTax = 0, totalLaborTax = 0;
+	var deductible = 0;
+
+	$("#manuPartTable tbody tr.part-row").each(function () {
+		var desc = ($(this).find(".part_description").val() || "").toUpperCase().trim();
+		var invoicePartPrice = parseFloat($(this).find(".invoice_part_price").val()) || 0;
+		var invoiceLabourPrice = parseFloat($(this).find(".invoice_labour_price").val()) || 0;
+		var partTax = parseFloat($(this).find(".part_taxrate").val()) || 0;
+		var labourTax = parseFloat($(this).find(".labour_taxrate").val()) || 0;
+
+		if (desc === "DEDUCTIBLE") {
+			deductible = invoicePartPrice;
+		}
+
+		totalParts += invoicePartPrice;
+		totalLabor += invoiceLabourPrice;
+		totalPartsTax += invoicePartPrice * (partTax / 100);
+		totalLaborTax += invoiceLabourPrice * (labourTax / 100);
+	});
+
+	var totalExclTax = totalParts + totalLabor;
+	var totalTaxAmt = totalPartsTax + totalLaborTax;
+	var totalInclTax = totalExclTax + totalTaxAmt;
+	var totalFinal = totalInclTax + deductible; // deductible is negative
+
+	$("#totalParts").text(totalParts.toFixed(2));
+	$("#totalLabor").text(totalLabor.toFixed(2));
+	$("#totalExclTax").text(totalExclTax.toFixed(2));
+	$("#totalTax").text(totalTaxAmt.toFixed(2));
+	$("#totalInclTax").text(totalInclTax.toFixed(2));
+	$("#totalExcess").text(deductible.toFixed(2));
+	$("#totalFinal").text(totalFinal.toFixed(2));
+}
+
+// Original edit/back/next handlers removed - replaced by unified handlers below
+
+// --- ADD PART ROW ---
+$("#addPartBtn").click(function () {
+	var rowHtml = createPartRow(null);
+	$("#manuPartTable tbody").append(rowHtml);
+	var $row = $("#manuPartTable tbody tr.part-row").last();
+	populatePartDescription($row.find(".part_description"));
+});
+
+// --- REMOVE ROW ---
+$(document).on("click", ".remove-row", function () {
+	$(this).closest("tr").remove();
+	updateGrandTotals();
+});
+
+// --- RECALCULATE ON INPUT CHANGE ---
+$(document).on("change",
+	"input.invoice_quantity, input.invoice_unit_cost, input.part_taxrate, " +
+	"input.invoice_labour_duration, input.invoice_labour_rate, input.labour_taxrate",
+	function () {
+		var row = $(this).closest("tr");
+		updateRowTotals(row);
+	}
+);
+
+// --- HIGHLIGHT DEDUCTIBLE ON DESCRIPTION CHANGE ---
+$(document).on("change", ".part_description", function () {
+	highlightDeductibleRow($(this).closest("tr"));
+});
+
+// ============================================================
+// INVOICE EDIT MODE (Req / Ver / Auth pattern)
+// ============================================================
+var currentEditMode = ""; // "parts" or "invoice"
+
+// Invoice data mapped from partData
+// Req = invoice values, Ver = editable verification, Auth = readonly authorized
+function createInvoiceRow(part) {
+	partRowCounter++;
+	var idx = part ? part.row_index : partRowCounter;
+	var reqQty = part ? part.invoice_quantity : '';
+	var verQty = part ? part.auth_quantity : '';
+	var reqPrice = part ? part.invoice_unit_cost : '';
+	var verPrice = part ? part.auth_unit_cost : '';
+	var authPrice = part ? part.auth_unit_cost : '';
+	var reqLabTime = part ? part.invoice_labour_duration : '';
+	var verLabTime = part ? part.auth_labour_duration : '';
+	var authLab = part ? part.auth_labour_duration : '';
+	var reqLabRate = part ? part.invoice_labour_rate : '';
+	var authLabRate = part ? part.auth_labour_rate : '';
+
+	var html = '<tr class="invoice-row">' +
+		'<td><input type="hidden" class="part_id" value="' + (part ? part.part_id : '') + '">' +
+		'<input type="hidden" class="row_index" value="' + idx + '">' +
+		'<input type="text" class="form-control part_code" value="' + (part ? part.part_code : '') + '"></td>' +
+		'<td><select class="form-control part_description"><option value="">---- Please Select -----</option></select></td>' +
+		'<td><input type="number" class="form-control req_quantity" value="' + reqQty + '"></td>' +
+		'<td><input type="number" class="form-control ver_quantity" value="' + verQty + '"></td>' +
+		'<td><input type="number" class="form-control req_price" value="' + reqPrice + '"></td>' +
+		'<td><input type="number" class="form-control ver_price" value="' + verPrice + '"></td>' +
+		'<td><input type="number" class="form-control auth_price_verified" readonly value="' + authPrice + '"></td>' +
+		'<td><input type="number" class="form-control auth_part_price" readonly value="' + (part ? part.invoice_part_price : '') + '"></td>' +
+		'<td><input type="number" class="form-control part_taxrate" value="' + (part ? part.part_taxrate : partTaxschrate) + '"></td>' +
+		'<td><input type="text" class="form-control auth_part_total" readonly value="' + (part ? part.invoice_part_total : '') + '"></td>' +
+		'<td><input type="number" class="form-control req_lab_time" value="' + reqLabTime + '"></td>' +
+		'<td><input type="number" class="form-control ver_lab_time" value="' + verLabTime + '"></td>' +
+		'<td><input type="number" class="form-control auth_lab_verified" readonly value="' + authLab + '"></td>' +
+		'<td><input type="number" class="form-control req_lab_rate" value="' + reqLabRate + '"></td>' +
+		'<td><input type="number" class="form-control auth_lab_rate" value="' + authLabRate + '"></td>' +
+		'<td><input type="text" class="form-control auth_labour_price" readonly value="' + (part ? part.invoice_labour_price : '') + '"></td>' +
+		'<td><input type="number" class="form-control labour_taxrate" value="' + (part ? part.labour_taxrate : labourTaxschrate) + '"></td>' +
+		'<td><input type="text" class="form-control auth_labour_total" readonly value="' + (part ? part.invoice_labour_total : '') + '"></td>' +
+		'<td><button type="button" class="btn btn-danger btn-sm remove-invoice-row">X</button></td>' +
+		'</tr>';
+	return html;
+}
+
+function updateInvoiceRowTotals(row) {
+	var verQty = parseFloat(row.find(".ver_quantity").val()) || 0;
+	var verPrice = parseFloat(row.find(".ver_price").val()) || 0;
+	var partTax = parseFloat(row.find(".part_taxrate").val()) || 0;
+	var authPartPrice = verQty * verPrice;
+	row.find(".auth_price_verified").val(verPrice.toFixed(2));
+	row.find(".auth_part_price").val(authPartPrice.toFixed(2));
+	var authPartTotal = authPartPrice + (authPartPrice * (partTax / 100));
+	row.find(".auth_part_total").val(authPartTotal.toFixed(2));
+
+	var verLabTime = parseFloat(row.find(".ver_lab_time").val()) || 0;
+	var authLabRate = parseFloat(row.find(".auth_lab_rate").val()) || 0;
+	var labourTax = parseFloat(row.find(".labour_taxrate").val()) || 0;
+	row.find(".auth_lab_verified").val(verLabTime.toFixed(1));
+	var authLabourPrice = verLabTime * authLabRate;
+	row.find(".auth_labour_price").val(authLabourPrice.toFixed(2));
+	var authLabourTotal = authLabourPrice + (authLabourPrice * (labourTax / 100));
+	row.find(".auth_labour_total").val(authLabourTotal.toFixed(2));
+
+	updateInvoiceGrandTotals();
+}
+
+function updateInvoiceGrandTotals() {
+	var totalParts = 0, totalLabor = 0, totalPartsTax = 0, totalLaborTax = 0;
+	var deductible = 0;
+
+	$("#invoicePartTable tbody tr.invoice-row").each(function () {
+		var desc = ($(this).find(".part_description").val() || "").toUpperCase().trim();
+		var partPrice = parseFloat($(this).find(".auth_part_price").val()) || 0;
+		var labourPrice = parseFloat($(this).find(".auth_labour_price").val()) || 0;
+		var partTax = parseFloat($(this).find(".part_taxrate").val()) || 0;
+		var labourTax = parseFloat($(this).find(".labour_taxrate").val()) || 0;
+
+		if (desc === "DEDUCTIBLE") {
+			deductible = partPrice;
+		}
+
+		totalParts += partPrice;
+		totalLabor += labourPrice;
+		totalPartsTax += partPrice * (partTax / 100);
+		totalLaborTax += labourPrice * (labourTax / 100);
+	});
+
+	var totalExclTax = totalParts + totalLabor;
+	var totalTaxAmt = totalPartsTax + totalLaborTax;
+	var totalInclTax = totalExclTax + totalTaxAmt;
+	var totalFinal = totalInclTax + deductible;
+
+	$("#totalParts").text(totalParts.toFixed(2));
+	$("#totalLabor").text(totalLabor.toFixed(2));
+	$("#totalExclTax").text(totalExclTax.toFixed(2));
+	$("#totalTax").text(totalTaxAmt.toFixed(2));
+	$("#totalInclTax").text(totalInclTax.toFixed(2));
+	$("#totalExcess").text(deductible.toFixed(2));
+	$("#totalFinal").text(totalFinal.toFixed(2));
+}
+
+function highlightInvoiceDeductibleRow($row) {
+	var desc = ($row.find(".part_description").val() || "").toUpperCase().trim();
+	if (desc === "DEDUCTIBLE") {
+		$row.addClass("color-Red");
+	} else {
+		$row.removeClass("color-Red");
+	}
+}
+
+// --- UPDATE INVOICE DETAILS BUTTON ---
+$("#editInvoiceBtn").click(function () {
+	currentEditMode = "invoice";
+	$("#viewMode").hide();
+	$("#invoiceEditMode").show();
+	$("#actionButtons").hide();
+	$("#editNavButtons").show();
+
+	var $tbody = $("#invoicePartTable tbody");
+	$tbody.empty();
+	partRowCounter = 0;
+
+	partData.forEach(function (part) {
+		var rowHtml = createInvoiceRow(part);
+		$tbody.append(rowHtml);
+		var $row = $tbody.find("tr.invoice-row").last();
+		var $select = $row.find(".part_description");
+		populatePartDescription($select);
+		$select.val(part.part_description);
+		highlightInvoiceDeductibleRow($row);
+	});
+});
+
+// Update editPartsBtn to track mode
+$("#editPartsBtn").off("click").on("click", function () {
+	currentEditMode = "parts";
+	$("#viewMode").hide();
+	$("#editMode").show();
+	$("#actionButtons").hide();
+	$("#editNavButtons").show();
+
+	var $tbody = $("#manuPartTable tbody");
+	$tbody.empty();
+	partRowCounter = 0;
+
+	partData.forEach(function (part) {
+		var rowHtml = createPartRow(part);
+		$tbody.append(rowHtml);
+		var $row = $tbody.find("tr.part-row").last();
+		var $select = $row.find(".part_description");
+		populatePartDescription($select);
+		$select.val(part.part_description);
+		highlightDeductibleRow($row);
+	});
+});
+
+// Override Back button
+$("#backBtn").off("click").on("click", function () {
+	$("#editMode").hide();
+	$("#invoiceEditMode").hide();
+	$("#viewMode").show();
+	$("#actionButtons").show();
+	$("#editNavButtons").hide();
+});
+
+// Override Next button to handle both modes
+$("#nextBtn").off("click").on("click", function () {
+	if (currentEditMode === "invoice") {
+		// Save invoice edit data back to partData
+		partData = [];
+		$("#invoicePartTable tbody tr.invoice-row").each(function () {
+			var row = $(this);
+			partData.push({
+				part_id: row.find(".part_id").val(),
+				row_index: parseInt(row.find(".row_index").val()),
+				part_code: row.find(".part_code").val(),
+				part_description: row.find(".part_description").val(),
+				auth_quantity: parseFloat(row.find(".ver_quantity").val()) || 0,
+				invoice_quantity: parseFloat(row.find(".req_quantity").val()) || 0,
+				auth_unit_cost: parseFloat(row.find(".ver_price").val()) || 0,
+				invoice_unit_cost: parseFloat(row.find(".req_price").val()) || 0,
+				invoice_part_price: parseFloat(row.find(".auth_part_price").val()) || 0,
+				part_taxrate: parseFloat(row.find(".part_taxrate").val()) || 0,
+				invoice_part_total: parseFloat(row.find(".auth_part_total").val()) || 0,
+				auth_labour_duration: parseFloat(row.find(".ver_lab_time").val()) || 0,
+				invoice_labour_duration: parseFloat(row.find(".req_lab_time").val()) || 0,
+				auth_labour_rate: parseFloat(row.find(".auth_lab_rate").val()) || 0,
+				invoice_labour_rate: parseFloat(row.find(".req_lab_rate").val()) || 0,
+				invoice_labour_price: parseFloat(row.find(".auth_labour_price").val()) || 0,
+				labour_taxrate: parseFloat(row.find(".labour_taxrate").val()) || 0,
+				invoice_labour_total: parseFloat(row.find(".auth_labour_total").val()) || 0
+			});
+		});
+	} else {
+		// Save parts edit data (existing logic)
+		partData = [];
+		$("#manuPartTable tbody tr.part-row").each(function () {
+			var row = $(this);
+			partData.push({
+				part_id: row.find(".part_id").val(),
+				row_index: parseInt(row.find(".row_index").val()),
+				part_code: row.find(".part_code").val(),
+				part_description: row.find(".part_description").val(),
+				auth_quantity: parseFloat(row.find(".auth_quantity").val()) || 0,
+				invoice_quantity: parseFloat(row.find(".invoice_quantity").val()) || 0,
+				auth_unit_cost: parseFloat(row.find(".auth_unit_cost").val()) || 0,
+				invoice_unit_cost: parseFloat(row.find(".invoice_unit_cost").val()) || 0,
+				invoice_part_price: parseFloat(row.find(".invoice_part_price").val()) || 0,
+				part_taxrate: parseFloat(row.find(".part_taxrate").val()) || 0,
+				invoice_part_total: parseFloat(row.find(".invoice_part_total").val()) || 0,
+				auth_labour_duration: parseFloat(row.find(".auth_labour_duration").val()) || 0,
+				invoice_labour_duration: parseFloat(row.find(".invoice_labour_duration").val()) || 0,
+				auth_labour_rate: parseFloat(row.find(".auth_labour_rate").val()) || 0,
+				invoice_labour_rate: parseFloat(row.find(".invoice_labour_rate").val()) || 0,
+				invoice_labour_price: parseFloat(row.find(".invoice_labour_price").val()) || 0,
+				labour_taxrate: parseFloat(row.find(".labour_taxrate").val()) || 0,
+				invoice_labour_total: parseFloat(row.find(".invoice_labour_total").val()) || 0
+			});
+		});
+	}
+
+	// Rebuild view table
+	$("#manuPartTableview tbody").remove();
+	partData.forEach(function (p) {
+		var isDeductible = (p.part_description || "").toUpperCase().trim() === "DEDUCTIBLE";
+		var colorClass = isDeductible ? "color-Red" : "color-Black";
+		var colorStyle = isDeductible ? "color: Red" : "color: Black";
+		var grandTotal = (p.invoice_part_total + p.invoice_labour_total).toFixed(2);
+		var row = '<tbody><tr style="' + colorStyle + '" class="' + colorClass + '">' +
+			'<td>' + (p.part_code || '') + '</td>' +
+			'<td class="tdover elptool">' + (p.part_description || '') + '</td>' +
+			'<td>' + p.auth_quantity.toFixed(1) + '</td>' +
+			'<td>' + p.invoice_quantity.toFixed(1) + '</td>' +
+			'<td>' + p.auth_unit_cost.toFixed(2) + '</td>' +
+			'<td>' + p.invoice_unit_cost.toFixed(2) + '</td>' +
+			'<td>' + p.invoice_part_price.toFixed(2) + '</td>' +
+			'<td>' + p.part_taxrate.toFixed(1) + '</td>' +
+			'<td>' + p.invoice_part_total.toFixed(2) + '</td>' +
+			'<td>' + p.auth_labour_duration.toFixed(1) + '</td>' +
+			'<td>' + p.invoice_labour_duration.toFixed(1) + '</td>' +
+			'<td>' + p.auth_labour_rate.toFixed(2) + '</td>' +
+			'<td>' + p.invoice_labour_rate.toFixed(2) + '</td>' +
+			'<td>' + p.invoice_labour_price.toFixed(2) + '</td>' +
+			'<td>' + p.labour_taxrate.toFixed(1) + '</td>' +
+			'<td>' + p.invoice_labour_total.toFixed(2) + '</td>' +
+			'<td>' + grandTotal + '</td>' +
+			'</tr></tbody>';
+		$("#manuPartTableview").append(row);
+	});
+
+	// Switch back to view
+	$("#editMode").hide();
+	$("#invoiceEditMode").hide();
+	$("#viewMode").show();
+	$("#actionButtons").show();
+	$("#editNavButtons").hide();
+});
+
+// --- ADD INVOICE PART ROW ---
+$("#addInvoicePartBtn").click(function () {
+	var rowHtml = createInvoiceRow(null);
+	$("#invoicePartTable tbody").append(rowHtml);
+	var $row = $("#invoicePartTable tbody tr.invoice-row").last();
+	populatePartDescription($row.find(".part_description"));
+});
+
+// --- REMOVE INVOICE ROW ---
+$(document).on("click", ".remove-invoice-row", function () {
+	$(this).closest("tr").remove();
+	updateInvoiceGrandTotals();
+});
+
+// --- RECALCULATE INVOICE ON INPUT CHANGE ---
+$(document).on("change",
+	"#invoicePartTable input.req_quantity, #invoicePartTable input.ver_quantity, " +
+	"#invoicePartTable input.req_price, #invoicePartTable input.ver_price, " +
+	"#invoicePartTable input.part_taxrate, #invoicePartTable input.req_lab_time, " +
+	"#invoicePartTable input.ver_lab_time, #invoicePartTable input.req_lab_rate, " +
+	"#invoicePartTable input.auth_lab_rate, #invoicePartTable input.labour_taxrate",
+	function () {
+		var row = $(this).closest("tr");
+		updateInvoiceRowTotals(row);
+	}
+);
+
+// --- HIGHLIGHT DEDUCTIBLE ON INVOICE DESCRIPTION CHANGE ---
+$(document).on("change", "#invoicePartTable .part_description", function () {
+	highlightInvoiceDeductibleRow($(this).closest("tr"));
+});
+</script>
+</body>
+</html>
