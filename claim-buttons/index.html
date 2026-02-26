@@ -768,8 +768,8 @@ function highlightInvoiceDeductibleRow($row) {
 	}
 }
 
-// --- UPDATE INVOICE DETAILS BUTTON ---
-$("#editInvoiceBtn").click(function () {
+// --- EDIT PARTS DETAILS BUTTON -> shows Invoice (Req/Ver/Auth) form ---
+$("#editPartsBtn").off("click").on("click", function () {
 	currentEditMode = "invoice";
 	$("#viewMode").hide();
 	$("#invoiceEditMode").show();
@@ -791,8 +791,8 @@ $("#editInvoiceBtn").click(function () {
 	});
 });
 
-// Update editPartsBtn to track mode
-$("#editPartsBtn").off("click").on("click", function () {
+// --- UPDATE INVOICE DETAILS BUTTON -> shows Parts (Auth/Invoice) form ---
+$("#editInvoiceBtn").off("click").on("click", function () {
 	currentEditMode = "parts";
 	$("#viewMode").hide();
 	$("#editMode").show();
